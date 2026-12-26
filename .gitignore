@@ -5,3 +5,5 @@
 .tuic_9127_daily_data.json
 tuic_9127_abs_data.json
 .DS_Store
+
+__pycache__/
