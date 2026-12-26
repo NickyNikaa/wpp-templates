@@ -65,7 +65,7 @@ def fetch_chunk(y, m):
         amt = (t.get("saleAmount") or {}).get("amount", 0) or 0
         daily[td] = daily.get(td, 0.0) + float(amt)
 
-for y in (2025, 2026):
+for y in range(2025, today.year + 1):
     for m in range(1, 13):
         if datetime.date(y, m, 1) > today: continue
         fetch_chunk(y, m)

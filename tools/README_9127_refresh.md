@@ -6,8 +6,9 @@ Liegt hier im GitHub-Repo, damit es sowohl lokal als auch automatisiert läuft.
 ## Automatischer nächtlicher Refresh (GitHub Actions)
 
 `.github/workflows/refresh-tuic-9127.yml` zieht jede Nacht (02:15 UTC) automatisch
-die aktuellen AWIN-Daten für 2025 und 2026, netto (Stornos raus, exkl. Payback
-426667+469409), und aktualisiert `tuic-9127-yoy-tool.html` per Commit. Damit
+die aktuellen AWIN-Daten ab 2025, netto (Stornos raus, exkl. Payback
+426667+469409), und aktualisiert `tuic-9127-yoy-tool.html` (2025 vs. 2026) und
+`tuic-9127-yoy-tool-2027.html` (2026 vs. 2027) per Commit. Damit
 basiert auch 2025 immer auf dem aktuellen Live-Stand (bestätigt + pending, minus
 inzwischen erfolgter Stornos) statt auf einem eingefrorenen Wert.
 
@@ -34,7 +35,7 @@ inzwischen erfolgter Stornos) statt auf einem eingefrorenen Wert.
   `.awin-credentials`. In CI: Pfad über `DAILY_OUT`, Token aus
   `AWIN_API_TOKEN`-Umgebungsvariable (Secret).
 - `tuic_9127_regen_abs.py` — baut `tuic_9127_abs_data.json` (Ziele 2025 = 24,5 Mio,
-  2026 = 30,7 Mio; corr-Block; d2025/d2026 als {"MM-DD": wert}). Pfade lokal wie
+  2026 = 29,165 Mio, 2027 vorläufig 30,7 Mio; corr-Block; d2025/d2026 als {"MM-DD": wert}). Pfade lokal wie
   gehabt, in CI über `WPP_BASE` / `DAILY_SRC` / `ABS_DST` überschreibbar.
 - `tuic_9127_bake.py` — ersetzt NUR den `const DATA = {…};`-Block in
   `tuic-9127-yoy-tool.html`. Kompensationsmodell bleibt unangetastet. Pfade in
@@ -70,8 +71,8 @@ Refresh-Workflow unten funktioniert unverändert.
     /usr/bin/python3 .tuic_9127_daily_fetch.py
     /usr/bin/python3 .tuic_9127_regen_abs.py > /dev/null
     /usr/bin/python3 .tuic_9127_bake.py
-    cp "$WM/tuic-9127-yoy-tool.html" "$REPO/tuic-9127-yoy-tool.html"
-    cd "$REPO" && git add tuic-9127-yoy-tool.html && \
+    cp "$WM/tuic-9127-yoy-tool.html" "$WM/tuic-9127-yoy-tool-2027.html" "$REPO/"
+    cd "$REPO" && git add tuic-9127-yoy-tool.html tuic-9127-yoy-tool-2027.html && \
       git commit -m "Auto-Refresh AWIN-Daten 9127" && git push
 
 GitHub Pages braucht danach 1–2 Min bis die Live-Seite aktualisiert ist.
